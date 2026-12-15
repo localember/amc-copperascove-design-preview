@@ -166,6 +166,29 @@
           <tr><td>Friday</td><td>8:00am to 6:00pm</td></tr>
           <tr><td>Saturday &amp; Sunday</td><td>Closed</td></tr>
         </table>
+<style>
+.amc-book[hidden]{display:none !important}
+.amc-book:not([hidden]){display:flex;flex-direction:column;gap:10px;margin-top:16px}
+.amc-book .btn{width:100%;white-space:normal;text-align:center;line-height:1.25}
+</style>
+<div class="amc-book" data-golive="2026-12-18T06:00:00Z" hidden>
+  <a class="btn btn-primary" data-href="https://clinic.patienthealthcenters.org/book?clinic=ANTHCC26CMTX" rel="noopener" target="_blank">New Patient? Book Online</a>
+  <a class="btn btn-dark" data-href="https://clinic.patienthealthcenters.org/schedule?code=ANTHCC26CMTX" rel="noopener" target="_blank">Existing Patient? Schedule Online</a>
+</div>
+<script>
+(function () {
+  var block = document.querySelector(".amc-book");
+  if (!block) return;
+  var when = Date.parse(block.getAttribute("data-golive") || "");
+  if (!(when > 0) || Date.now() < when) return;
+  var links = block.querySelectorAll("a[data-href]");
+  for (var i = 0; i < links.length; i++) {
+    links[i].setAttribute("href", links[i].getAttribute("data-href"));
+  }
+  block.removeAttribute("hidden");
+})();
+</script>
+
       </div>
     </div>
     <div class="center"><a class="btn btn-primary" href="special/">See New Patient Specials</a></div>
