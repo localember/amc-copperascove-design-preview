@@ -1,4 +1,4 @@
-/* Staged design-preview lead form. Posts only after a 2xx. No tracking. */
+/* Staged lead form. Posts to the clinic HighLevel webhook. Fires GA4 generate_lead only after a 2xx. */
 (function () {
   var HOOKS = {"Copperas Cove": "https://services.leadconnectorhq.com/hooks/RZotCXbZEKIVj4JcSzB9/webhook-trigger/tmTl4l0KkfLgGa5N9kYh"};
   var DEFAULT_OFFICE = "Copperas Cove";
@@ -156,7 +156,7 @@
         fbclid: "",
         page_url: location.href,
         page: location.pathname,
-        form_name: btn ? (btn.textContent || "").replace(/\s+/g, " ").trim() : "Design preview",
+        form_name: btn ? (btn.textContent || "").replace(/\s+/g, " ").trim() : "Website form",
         dnd: false
       };
       if (String(payload.first_name).toUpperCase() === "TEST" && /do not contact/i.test(payload.last_name)) {
@@ -175,6 +175,12 @@
         clearTimeout(timer);
         if (!r.ok) throw new Error("bad");
         say("Sent. The office has this request.");
+        if (typeof window.gtag === "function") {
+          window.gtag("event", "generate_lead", {
+            clinic_location: String(dest.office || "").toLowerCase().replace(/\s+/g, "-"),
+            form_name: payload.form_name
+          });
+        }
       }).catch(function () {
         clearTimeout(timer);
         if (btn) btn.disabled = false;
